@@ -31,7 +31,7 @@ spec:
       dnsPolicy: ClusterFirstWithHostNet
       initContainers:
         - name: inspector-prepare
-          image: kubeskoop/agent:v1.0.0
+          image: ghcr.io/alibaba/kubeskoop/agent:v1.0.0
           volumeMounts:
             - name: btf-rawdata
               mountPath: /etc/net-exporter/btf
@@ -39,7 +39,7 @@ spec:
               name: boot
           command: [btfhack, discover, -p, /etc/net-exporter/btf/]
       containers:
-      - image: kubeskoop/agent:v1.0.0
+      - image: ghcr.io/alibaba/kubeskoop/agent:v1.0.0
         name: inspector
         ports:
         - name: http
@@ -409,7 +409,7 @@ spec:
             name: grafana-datasources
             readOnly: false
       - name: register-dashboard
-        image: kubeskoop/controller:v1.0.0
+        image: ghcr.io/alibaba/kubeskoop/controller:v1.0.0
         env:
           - name: GRAFANA_PASSWORD
             value: "kubeskoop"
@@ -603,7 +603,9 @@ data:
       database:
         type: sqlite3
       loki: http://loki-service:3100
-      diagnose: {}
+      diagnose:
+        extraArgs:
+          - --collector-image=ghcr.io/alibaba/kubeskoop/agent:v1.0.0
 kind: ConfigMap
 metadata:
   name: kubeskoop-controller-config
@@ -627,7 +629,7 @@ spec:
     spec:
       containers:
       - name: controller
-        image: kubeskoop/controller:v1.0.0
+        image: ghcr.io/alibaba/kubeskoop/controller:v1.0.0
         command: ["/bin/controller"]
         volumeMounts:
           - name:  lib
@@ -675,7 +677,7 @@ spec:
     spec:
       containers:
       - name: controller
-        image: kubeskoop/controller:v1.0.0
+        image: ghcr.io/alibaba/kubeskoop/controller:v1.0.0
         command: ["/bin/webconsole"]
         env:
           - name: CONTROLLER_ENDPOINT
