@@ -5,5 +5,7 @@ server:
 controller:
   database:
     type: sqlite3
-  diagnose: {}
+  diagnose:
+    extraArgs:
+      - --collector-image=ghcr.io/alibaba/kubeskoop/agent:v1.0.0
 

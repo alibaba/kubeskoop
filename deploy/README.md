@@ -50,13 +50,13 @@ Skoop exporter可以通过Helm进行部署：
 
 ```shell
 # 添加skoop charts repo
-helm repo add kubeskoop https://github.com/alibaba/kubeskoop/charts
+helm repo add kubeskoop https://kubeskoop.github.io
 
 # 首次执行时，需要更新helm repo缓存
 helm repo update
 
 # 安装skoop exporter
-helm install skoop-exporter kubeskoop/skoop-exporter
+helm install -n kube-system skoop-exporter kubeskoop/kubeskoop-exporter
 ```
 
 如果需要调试Helm Charts信息，可以通过本地安装：
@@ -66,7 +66,9 @@ helm install skoop-exporter kubeskoop/skoop-exporter
 git clone https://github.com/alibaba/kubeskoop.git
 
 # 进行本地安装
-helm install --set namespace=kube-system skoop-exporter ./kubeskoop/deploy/skoop-exporter-0.1.0.tgz --debug
+helm install -n kube-system skoop-exporter ./kubeskoop/deploy/kubeskoop-exporter-0.3.0.tgz \
+  --set image.repository=ghcr.io/alibaba/kubeskoop/kubeskoop \
+  --set initContainer.repository=ghcr.io/alibaba/kubeskoop/btfhack --debug
 ```
 
 Skoop-exporter以DeamonSet方式部署在集群中，可以通过以下方式验证是否正常工作：
