@@ -14,7 +14,7 @@ cd kubeskoop/deploy/vagrant-exporter
 vagrant up
 ```
 
-It may take a white to set up 3 virtual machines to build a kubernetes cluster.
+It may take a while to set up 3 virtual machines to build a kubernetes cluster.
 
 ## Manage cluster with `kubectl`
 

@@ -299,7 +299,7 @@ func (i *inspServer) createListener(cfg *InspServerConfig) (net.Listener, error)
 	if cfg.Address == "" {
 		if cfg.Port != 0 {
 			cfg.Address = fmt.Sprintf(":%d", cfg.Port)
-			log.Warningf("port is derepcated, use address instead")
+			log.Warningf("port is deprecated, use address instead")
 		} else {
 			return nil, fmt.Errorf("listen address is empty")
 		}
@@ -460,10 +460,10 @@ func WaitSignals(done <-chan struct{}, sgs ...os.Signal) {
 	signal.Notify(s, sgs...)
 	select {
 	case sig := <-s:
-		log.Warnf("recive signal %s, stopping", sig.String())
+		log.Warnf("receive signal %s, stopping", sig.String())
 		return
 	case <-done:
-		log.Warnf("recive server close signal")
+		log.Warnf("receive server close signal")
 	}
 }
 

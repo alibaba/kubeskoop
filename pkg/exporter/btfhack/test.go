@@ -28,7 +28,7 @@ var (
 
 			spec, err := bpfutil.LoadBTFFromFile(file)
 			if err != nil {
-				log.Printf("load btf spec faiild with %s", err)
+				log.Printf("load btf spec failed with %s", err)
 				return
 			}
 

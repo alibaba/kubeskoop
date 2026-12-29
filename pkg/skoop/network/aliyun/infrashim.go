@@ -185,7 +185,7 @@ func (s *aliyunInfraShim) getCLBIDFromService(svc *v1.Service) (*slb.DescribeLoa
 			return nil, err
 		}
 		if lb == nil {
-			return nil, fmt.Errorf("cannot find loadbalacner by id %q", id)
+			return nil, fmt.Errorf("cannot find loadbalancer by id %q", id)
 		}
 		return lb, nil
 	}

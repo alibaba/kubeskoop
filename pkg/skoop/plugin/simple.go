@@ -126,7 +126,7 @@ func (p *simpleVEthPod) Send(dst model.Endpoint, protocol model.Protocol) ([]mod
 
 func (p *simpleVEthPod) Receive(upstream *model.Link) ([]model.Transmission, error) {
 	if upstream.Type != model.LinkVeth {
-		return nil, fmt.Errorf("unexpect upstream type to receive, expect veth, but: %v", upstream.Type)
+		return nil, fmt.Errorf("unexpected upstream type to receive, expect veth, but: %v", upstream.Type)
 	}
 	upstream.Destination = p.netNode
 	upstream.DestinationAttribute = model.SimpleLinkAttribute{

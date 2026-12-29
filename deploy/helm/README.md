@@ -29,7 +29,7 @@ KubeSkoop exporter are deployed in DaemonSet. You can check the running status v
 # Get pod running status of KubeSkoop exporter
 kubectl get pod -n kubeskoop -l app=kubeskoop-exporter -o wide
 
-# After pods are runing, you can get running status of probes through API server.
+# After pods are running, you can get running status of probes through API server.
 kubectl get --raw /api/v1/namespaces/{{kubeskoop-exporter的pod namespace}}/pods/{{kubeskoop-exporter的pod name}}:9102/proxy/status | jq .
 
 # You can also curl it if you have direct access to the pod IP.

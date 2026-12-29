@@ -214,7 +214,7 @@ func (e *Entity) OpenNsHandle() (netns.NsHandle, error) {
 	return netns.GetFromPath(e.netnsMeta.mountPath)
 }
 
-// GetPid return a random initPid of entify, if no process in netns,return 0
+// GetPid return a random initPid of entity, if no process in netns,return 0
 func (e *Entity) GetPid() int {
 	return e.initPid
 }
@@ -460,7 +460,7 @@ func cacheNetTopology(ctx context.Context) error {
 		} else {
 			status := sandboxStatus.Status
 			if status.Network == nil || status.Network.Ip == "" {
-				log.Errorf("sanbox %s/%s: invalid sandbox status, no ip", sandbox.Metadata.Namespace, sandbox.Metadata.Name)
+				log.Errorf("sandbox %s/%s: invalid sandbox status, no ip", sandbox.Metadata.Namespace, sandbox.Metadata.Name)
 				continue
 			}
 			ns = &netnsMeta{

@@ -14,7 +14,7 @@ var (
 	defaultInterfaceNames = []string{"eth0", "eno0"}
 )
 
-// GetEntityByNetns get entity by netns, if netns was deleted asynchrously, return nil; otherwise return error
+// GetEntityByNetns get entity by netns, if netns was deleted asynchronously, return nil; otherwise return error
 func GetEntityByNetns(nsinum int) (*Entity, error) {
 	// if use nsinum 0, represent node level metrics
 	if nsinum == 0 {
@@ -36,7 +36,7 @@ func GetEntityByPid(pid int) (*Entity, error) {
 	if found {
 		return v.(*Entity), nil
 	}
-	return nil, fmt.Errorf("entify for process %d not found", pid)
+	return nil, fmt.Errorf("entity for process %d not found", pid)
 }
 
 // GetAllUniqueNetnsEntity returns all entities, include host network pods
@@ -46,7 +46,7 @@ func GetAllUniqueNetnsEntity() []*Entity {
 	})
 }
 
-// GetAllEntity returns all entites that have unique netns
+// GetAllEntity returns all entities that have unique netns
 func GetAllEntity() []*Entity {
 	return getAllEntity(nil)
 }

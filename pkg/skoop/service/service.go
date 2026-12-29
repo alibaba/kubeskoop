@@ -54,7 +54,7 @@ func (k *KubeProxyServiceProcessor) Validate(packet model.Packet, backends []Bac
 	}
 	ipvsService := netns.IPVS.GetService(packet.Protocol, packet.Dst.String(), packet.Dport)
 	if ipvsService == nil {
-		return fmt.Errorf("service has not been connfigured in ipvs")
+		return fmt.Errorf("service has not been configured in ipvs")
 	}
 
 	backendsSet := make(map[string]bool)
@@ -159,7 +159,7 @@ func (k *KubeProxyServiceProcessor) Process(packet model.Packet, svc *v1.Service
 	masquerade, targetPort := k.shouldMasquerade(packet, svc)
 	ep, err := k.client.CoreV1().Endpoints(svc.Namespace).Get(context.TODO(), svc.Name, metav1.GetOptions{})
 	if err != nil {
-		log.Errorf("error list endponts for service")
+		log.Errorf("error list endpoints for service")
 		return nil
 	}
 
