@@ -69,7 +69,7 @@ git clone https://github.com/alibaba/kubeskoop.git
 helm install --set namespace=kube-system skoop-exporter ./kubeskoop/deploy/skoop-exporter-0.1.0.tgz --debug
 ```
 
-Skoop-exporter以DeamonSet方式部署在集群中，可以通过以下方式验证是否正常工作：
+Skoop-exporter以DaemonSet方式部署在集群中，可以通过以下方式验证是否正常工作：
 
 ```shell
 # 查看Skoop exporter的运行状态
@@ -117,20 +117,20 @@ Skoop-exporter支持的配置项如下:
 
 | Setting                            | Type                                                                                                                 | Default  Enable                    |
 |------------------------------------|----------------------------------------------------------------------------------------------------------------------|------------------------------------|
-| netdev                             | Infromation of network device, support metrics                                                                       | `true`                             |
-| io                                 | Infromation of io syscalls, support metrics                                                                          | `true`                             |
+| netdev                             | Information of network device, support metrics                                                                       | `true`                             |
+| io                                 | Information of io syscalls, support metrics                                                                          | `true`                             |
 | socketlatency                      | Latency statistics of socket recv/send syscalls, support metrics  and events                                         | `true`                             |
-| packetloss                         | Infromation of io syscalls, support metrics                                                                          | `true`                             |
-| softirq                            | softirq sched and excute latency, support metrics and events                                                         | `true`                             |
-| tcpext                             | Infromation of tcp netstat, support metrics                                                                          | `true`                             |
-| tcpsummary                         | Infromation of tcp detail connection statistic, support metrics                                                      | `true`                             |
-| tcp                                | Infromation of snmp statistics, support metrics                                                                      | `true`                             |
+| packetloss                         | Information of io syscalls, support metrics                                                                          | `true`                             |
+| softirq                            | softirq sched and execute latency, support metrics and events                                                        | `true`                             |
+| tcpext                             | Information of tcp netstat, support metrics                                                                          | `true`                             |
+| tcpsummary                         | Information of tcp detail connection statistic, support metrics                                                      | `true`                             |
+| tcp                                | Information of snmp statistics, support metrics                                                                      | `true`                             |
 | sock                               | Statistics of sock allocation and memory usage, support metrics                                                      | `true`                             |
 | softnet                            | Statistics of softnet packet processing, support metrics                                                             | `true`                             |
-| udp                                | Infromation of udp datagram processing, support metrics  and events                                                  | `true`                             |
-| virtcmdlatency                     | Infromation of virtio-net command excution, support metrics  and events                                              | `true`                             |
-| kernellatency                      | Infromation of linux kernel sk_buff handle latency, support metrics and events                                       | `false`                            |
-| tcpreset                           | Infromation of tcp stream aborting with reset flag, support events                                                   | `true`                             |
-| conntrack                          | Infromation of conntrack information, support metrics                                                                | `fasle`                            |
-| biolatency                         | Infromation of block device io latency, support events                                                               | `false`                            |
-| netif_txlatency                    | Infromation of network interface queuing and sending latency, support metrics and events                             | `false`                            |
+| udp                                | Information of udp datagram processing, support metrics  and events                                                  | `true`                             |
+| virtcmdlatency                     | Information of virtio-net command execution, support metrics  and events                                             | `true`                             |
+| kernellatency                      | Information of linux kernel sk_buff handle latency, support metrics and events                                       | `false`                            |
+| tcpreset                           | Information of tcp stream aborting with reset flag, support events                                                   | `true`                             |
+| conntrack                          | Information of conntrack information, support metrics                                                                | `false`                            |
+| biolatency                         | Information of block device io latency, support events                                                               | `false`                            |
+| netif_txlatency                    | Information of network interface queuing and sending latency, support metrics and events                             | `false`                            |

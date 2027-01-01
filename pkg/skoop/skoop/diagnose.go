@@ -59,7 +59,7 @@ func (d *defaultDiagnostor) diagnoseNetworkPolicy(src, dst model.Endpoint, proto
 
 	ret, err := d.networkPolicyHandler.CheckNetworkPolicy(src, dst, protocol)
 	if err != nil {
-		log.Errorf("networkpolicy diangose err: %v", err)
+		log.Errorf("networkpolicy diagnose err: %v", err)
 		return nil
 	}
 	return ret

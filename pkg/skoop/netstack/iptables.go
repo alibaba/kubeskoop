@@ -878,7 +878,7 @@ func parseOneRule(xmlRule *etree.Element) (*rule, error) {
 			moduleKey := xmlModule.Tag
 			moduleType, ok := ModuleTypes[moduleKey]
 			if !ok {
-				return nil, fmt.Errorf("unspported match module %s", moduleKey)
+				return nil, fmt.Errorf("unsupported match module %s", moduleKey)
 			}
 			for _, xmlExpr := range xmlModule.ChildElements() {
 				key := xmlExpr.Tag

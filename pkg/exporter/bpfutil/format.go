@@ -66,7 +66,7 @@ func GetSkcStateStr(state uint8) string {
 	}
 }
 
-// GetProtoStr get proto sting, default IP
+// GetProtoStr get proto string, default IP
 func GetProtoStr(proto uint8) string {
 	switch proto {
 	case syscall.IPPROTO_TCP:

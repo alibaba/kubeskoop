@@ -107,7 +107,7 @@ func (c *Context) BuildCluster() error {
 			return fmt.Errorf("cannot auto detect cluster cidr: %v, you can use \"--cluster-cidr\" to specify it", err)
 		}
 		if clusterCIDR == "" {
-			return fmt.Errorf("cannot auto detect clutser cidr, you can use \"--cluster-cidr\" to specify it")
+			return fmt.Errorf("cannot auto detect cluster cidr, you can use \"--cluster-cidr\" to specify it")
 		}
 
 		_, cidr, err := net.ParseCIDR(clusterCIDR)

@@ -31,7 +31,7 @@ type netNodeManager struct {
 func (n *netNodeManager) GetNetNodeFromID(nodeType model.NetNodeType, id string) (model.NetNodeAction, error) {
 	switch nodeType {
 	case model.NetNodeTypePod, model.NetNodeTypeNode:
-		return nil, fmt.Errorf("unspoorted type %s for aliyun net node manager", nodeType)
+		return nil, fmt.Errorf("unsupported type %s for aliyun net node manager", nodeType)
 	case NetNodeTypeSLB:
 		return newSLBNode(n.infraShim, n.ipCache, n.processor, n.pluginName, net.ParseIP(id), id)
 	default:

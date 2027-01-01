@@ -386,7 +386,7 @@ func (f *ebpfFlow) setupTCFilter(link netlink.Link) error {
 		err error
 	)
 	if f.cleanQdisc, err = ensureClsactQdisc(link); err != nil {
-		return fmt.Errorf("failed replace qdics clsact for dev %s: %w", link.Attrs().Name, err)
+		return fmt.Errorf("failed replace qdisc clsact for dev %s: %w", link.Attrs().Name, err)
 	}
 
 	setup := func(dir direction) error {

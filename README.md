@@ -36,8 +36,8 @@ monitoring and analysis of the kernel's critical path by eBPF, to resolve most o
 
 #### Network Anomaly Event
 
-- support dozens of anomy scenes recognition
-- export anomy event to Grafana Loki or Web Console
+- support dozens of anomaly scenes recognition
+- export anomaly event to Grafana Loki or Web Console
 
 #### User-friendly Web Console
 
@@ -57,13 +57,13 @@ kubectl apply -f https://raw.githubusercontent.com/alibaba/kubeskoop/main/deploy
 
 ***Note: skoopbundle.yaml starts with the minimum number of replicas and default configurations, which is not suitable for production environments.***
 
-When installation is done, you can acess the KubeSkoop Web Console by service `webconsole`.
+When installation is done, you can access the KubeSkoop Web Console by service `webconsole`.
 
 ```bash
 kubectl get svc -n kubeskoop webconsole
 ```
 
-You may need a `Nodeport` or `LoadBalancer` to acess from outside of the cluster.
+You may need a `Nodeport` or `LoadBalancer` to access from outside of the cluster.
 
 Default username is `admin`, and password is `kubeskoop`.
 
@@ -97,10 +97,10 @@ Under **Diagnosis - Latency Detection**，you can detect latencies between multi
 
 #### Network Performance Dashboard
 
-View the network permance dashboard from **Monitoring - Dashboard**. In the dashboard, you can check the water level of each monitor item corresponding to the time point of the performance problem.  
+View the network performance dashboard from **Monitoring - Dashboard**. In the dashboard, you can check the water level of each monitor item corresponding to the time point of the performance problem.  
 ![grafana_performance](docs/images/monitoring.jpg)
 
-#### Network Jitter & Anomy Event Analysis
+#### Network Jitter & Anomaly Event Analysis
 
 Under **Monitoring - Event**, you can view the anomaly events occurring within the cluster at the current time point. You can also manually select the desired time range, or filter based on event type, node, and information such as the namespace/name of the Pod where the event occurred.
 

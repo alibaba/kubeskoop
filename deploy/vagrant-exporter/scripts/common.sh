@@ -75,7 +75,7 @@ add_containerd_source
 
 sudo apt-get update
 sudo apt-get install -y kubelet kubectl kubeadm containerd.io
-# remove cri from diabled plugins
+# remove cri from disabled plugins
 sudo sed -i '/disabled_plugins/d' /etc/containerd/config.toml
 if [ ! -z "$ALIYUN_MIRROR" ]; then
     cat <<EOF | sudo tee -a /etc/containerd/config.toml
