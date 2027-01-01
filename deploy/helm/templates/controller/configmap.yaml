@@ -16,5 +16,7 @@ data:
       loki: "{{ .Values.controller.config.lokiEndpoint }}"
       database:
         type: sqlite3
-      diagnose: {}
+      diagnose:
+        extraArgs:
+          - "--collector-image={{ .Values.agent.image.repository }}:{{ .Values.agent.image.tag }}"
     {{- end }}

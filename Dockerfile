@@ -1,4 +1,6 @@
-FROM --platform=$TARGETPLATFORM kubeskoop/ci-builder:go12512clang211 AS bpf-build
+ARG BUILDER_IMAGE=ghcr.io/alibaba/kubeskoop/ci-builder:go12512clang211
+
+FROM --platform=$TARGETPLATFORM ${BUILDER_IMAGE} AS bpf-build
 WORKDIR /go/src/github.com/alibaba/kubeskoop/
 RUN go env -w GOMODCACHE=/root/.cache/go-build
 COPY go.mod go.sum /go/src/github.com/alibaba/kubeskoop/
@@ -6,7 +8,7 @@ RUN --mount=type=cache,target=/root/.cache/go-build go mod download
 ADD . /go/src/github.com/alibaba/kubeskoop/
 RUN --mount=type=cache,target=/root/.cache/go-build make generate-bpf
 
-FROM --platform=$BUILDPLATFORM kubeskoop/ci-builder:go12512clang211 AS cross-build
+FROM --platform=$BUILDPLATFORM ${BUILDER_IMAGE} AS cross-build
 WORKDIR /go/src/github.com/alibaba/kubeskoop/
 RUN go env -w GOMODCACHE=/root/.cache/go-build
 COPY go.mod go.sum /go/src/github.com/alibaba/kubeskoop/

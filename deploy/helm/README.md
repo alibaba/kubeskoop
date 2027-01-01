@@ -20,7 +20,9 @@ You can also install locally if you need to debug the Helm Chart.
 git clone https://github.com/alibaba/kubeskoop.git
 
 # Install the helm chart locally.
-helm install -n kubeskoop --create-namespace kubeskoop-exporter ./kubeskoop/deploy/kubeskoop-exporter-0.3.0.tgz --debug
+helm install -n kubeskoop --create-namespace kubeskoop-exporter ./kubeskoop/deploy/kubeskoop-exporter-0.3.0.tgz \
+  --set image.repository=ghcr.io/alibaba/kubeskoop/kubeskoop \
+  --set initContainer.repository=ghcr.io/alibaba/kubeskoop/btfhack --debug
 ```
 
 KubeSkoop exporter are deployed in DaemonSet. You can check the running status via:
@@ -44,7 +46,7 @@ curl {{kubeskoop-exporter的pod ip}}:9102/status |jq .
 | debugMode                    | Enable debug mode for kubeskoop-exporter, with debug interface, debug log level and pprof support.                | `false`                                                   |
 | appName                      | Pod app label.                                                                                                   | `kubeskoop-exporter`                                      |
 | runtimeEndpoint              | CRI runtime endpoint socket, you can use  `crictl info                                                             | awk -F":" '/containerdEndpoint/ {print $2'` to obtain it. | `/run/containerd/containerd.sock`               |
-| image.repository             | Image repository for KubeSkoop exporter container.                                                                 | `kubeskoop/agent`                                         |
+| image.repository             | Image repository for KubeSkoop exporter container.                                                                 | `ghcr.io/alibaba/kubeskoop/agent`                                         |
 | image.tag                    | Image tag for KubeSkoop exporter container.                                                                        | `latest`                                                  |
 | image.imagePullPolicy        | `imagePullPolicy` for KubeSkoop exporter container.                                                                | `Always`                                                  |
 | initContainer.enabled        | Enable `btfhack` as initContainer to automate discover btf file when kernel does not carry btf information itself. | `true`                                                    |

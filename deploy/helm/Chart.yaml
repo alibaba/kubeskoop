@@ -1,11 +1,10 @@
 apiVersion: v1
 name: kubeskoop
 description: Promtheus exporter and kernel tracing for OS metrics in kubernetes, with pluggable metric collectors and kernel eBPF tracers.
-type: application
 annotations:
   category: Analytics
   licenses: Apache-2.0
-version: 1.0.3
+version: 1.0.4
 appVersion: 1.0.1
 icon: https://img.shields.io/github/v/tag/alibaba/kubeskoop
 keywords:

@@ -34,7 +34,7 @@ agent:
     debug: false
     port: 9102
   image:
-    repository: kubeskoop/agent
+    repository: ghcr.io/alibaba/kubeskoop/agent
     tag: v1.0.1
     imagePullPolicy: IfNotPresent
   resources:
@@ -46,7 +46,7 @@ agent:
       memory: 1024Mi
   btfhack:
     enabled: true
-    repository: kubeskoop/agent
+    repository: ghcr.io/alibaba/kubeskoop/agent
     tag: v1.0.1
     imagePullPolicy: IfNotPresent
   nodeSelector: {}
@@ -59,7 +59,7 @@ controller:
     prometheusEndpoint: http://prometheus-service
     lokiEndpoint: http://loki-service:3100
   image:
-    repository: kubeskoop/controller
+    repository: ghcr.io/alibaba/kubeskoop/controller
     tag: v1.0.1
     imagePullPolicy: IfNotPresent
   resources:
@@ -88,7 +88,7 @@ webconsole:
     username: admin
     password: kubeskoop
   image:
-    repository: kubeskoop/controller
+    repository: ghcr.io/alibaba/kubeskoop/controller
     tag: v1.0.1
     imagePullPolicy: IfNotPresent
   resources:

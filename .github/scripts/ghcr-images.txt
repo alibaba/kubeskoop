@@ -1,0 +1,11 @@
+kubeskoop/agent:v1.0.0-rc.1 agent:v1.0.0-rc.1
+kubeskoop/agent:v1.0.0 agent:v1.0.0
+kubeskoop/agent:v1.0.1 agent:v1.0.1
+kubeskoop/controller:v1.0.0-rc.1 controller:v1.0.0-rc.1
+kubeskoop/controller:v1.0.0 controller:v1.0.0
+kubeskoop/controller:v1.0.1 controller:v1.0.1
+kubeskoop/ci-builder:go12512clang211 ci-builder:go12512clang211
+kubeskoop/kubeskoop:v0.1.1 kubeskoop:v0.1.1
+kubeskoop/kubeskoop:latest kubeskoop:latest
+kubeskoop/btfhack:v0.1.1 btfhack:v0.1.1
+kubeskoop/btfhack:latest btfhack:latest
